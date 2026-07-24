@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+venv/
+backend/venv/
+
+# Environment variables
+.env
+.env.local
+
+# Build folders
+build/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# macOS
+.DS_Store

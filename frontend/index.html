@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seaport Cargo Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Seaport Cargo Management</h1>
+        <nav>
+            <button onclick="showSection('ships')">Ships</button>
+            <button onclick="showSection('cargo')">Cargo</button>
+            <button onclick="showSection('resources')">Resources</button>
+            <button onclick="showSection('operations')">Port Operations</button>
+            <button onclick="showSection('auth')">User Authentication</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Ships Section -->
+        <section id="ships" class="hidden">
+            <h2>Ships</h2>
+            <button type="button" onclick="fetchShips()">View Ships</button>
+            <ul id="shipList"></ul>
+            <h3>Add Ship</h3>
+            <form id="addShipForm" onsubmit="addShip(event)">
+                <input type="text" id="shipName" placeholder="Ship Name" required>
+                <input type="text" id="captain" placeholder="Captain" required>
+                <input type="number" id="capacity" placeholder="Capacity" required>
+                <input type="text" id="status" placeholder="Status" required>
+                <button type="submit">Add Ship</button>
+            </form>
+        </section>
+
+        <!-- Cargo Section -->
+        <section id="cargo" class="hidden">
+            <h2>Cargo</h2>
+            <button type="button" onclick="fetchCargo()">View Cargo</button>
+            <ul id="cargoList"></ul>
+            <h3>Add Cargo</h3>
+            <form id="addCargoForm" onsubmit="addCargo(event)">
+                <input type="text" id="cargoName" placeholder="Cargo Name" required>
+                <!-- <input type="text" id="status" placeholder="Status" required> -->
+                <input type="text" id="location" placeholder="Location" required>
+                <input type="datetime-local" id="arrivalDate" required>
+                <button type="submit">Add Cargo</button>
+            </form>
+        </section>
+
+
+        <!-- Resources Section -->
+        <section id="resources" class="hidden">
+            <h2>Resources</h2>
+            <button onclick="fetchResources()">View Resources</button>
+            <ul id="resourceList"></ul>
+            <h3>Add Resource</h3>
+            <form id="addResourceForm" onsubmit="addResource(event)">
+                <input type="text" id="resourceName" placeholder="Resource Name" required>
+                <select id="availability">
+                    <option value="1">Available</option>
+                    <option value="0">Unavailable</option>
+                </select>
+                <button type="submit">Add Resource</button>
+            </form>
+        </section>
+
+        <!-- Operations Section -->
+        <section id="operations" class="hidden">
+            <h2>Port Operations</h2>
+            <button type="button" onclick="fetchOperations()">View Operations</button>
+            <ul id="operationList"></ul>
+            <h3>Add Operation</h3>
+            <form id="addOperationForm" onsubmit="addOperation(event)">
+                <input type="text" id="operationType" placeholder="Operation Type" required>
+                <textarea id="details" placeholder="Details" required></textarea>
+                <button type="submit">Add Operation</button>
+            </form>
+        </section>
+
+        <!-- User Authentication Section -->
+        <section id="auth" class="hidden">
+            <h2>User Authentication</h2>
+            <h3>Login</h3>
+            <form id="loginForm" onsubmit="login(event)">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <h3>Register</h3>
+            <form id="registerForm" onsubmit="register(event)">
+                <input type="text" id="registerUsername" placeholder="Username" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <button onclick="logout()">Logout</button>
+        </section>
+    </main>
+</body>
+</html>
